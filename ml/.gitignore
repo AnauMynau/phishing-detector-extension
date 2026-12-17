@@ -1,0 +1,3 @@
+# Real observations and trained artifacts require a separate data/review workflow.
+data/
+models/

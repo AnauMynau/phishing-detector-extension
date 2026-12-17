@@ -1,0 +1,136 @@
+{
+  "kind": "numeric_observation_feature_contract",
+  "version": "1.0.0",
+  "snapshotSchemaVersion": 1,
+  "features": [
+    {
+      "name": "page_is_http",
+      "min": 0,
+      "max": 1,
+      "type": "integer"
+    },
+    {
+      "name": "hostname_length",
+      "min": 1,
+      "max": 253,
+      "type": "integer"
+    },
+    {
+      "name": "hostname_label_count",
+      "min": 1,
+      "max": 254,
+      "type": "integer"
+    },
+    {
+      "name": "hostname_digit_count",
+      "min": 0,
+      "max": 253,
+      "type": "integer"
+    },
+    {
+      "name": "hostname_hyphen_count",
+      "min": 0,
+      "max": 253,
+      "type": "integer"
+    },
+    {
+      "name": "hostname_has_punycode",
+      "min": 0,
+      "max": 1,
+      "type": "integer"
+    },
+    {
+      "name": "hostname_is_ip",
+      "min": 0,
+      "max": 1,
+      "type": "integer"
+    },
+    {
+      "name": "password_present",
+      "min": 0,
+      "max": 1,
+      "type": "integer"
+    },
+    {
+      "name": "form_count",
+      "min": 0,
+      "max": 100,
+      "type": "integer"
+    },
+    {
+      "name": "password_form_count",
+      "min": 0,
+      "max": 100,
+      "type": "integer"
+    },
+    {
+      "name": "http_password_destination_count",
+      "min": 0,
+      "max": 100,
+      "type": "integer"
+    },
+    {
+      "name": "cross_host_password_destination_count",
+      "min": 0,
+      "max": 100,
+      "type": "integer"
+    },
+    {
+      "name": "unsupported_password_destination_count",
+      "min": 0,
+      "max": 100,
+      "type": "integer"
+    },
+    {
+      "name": "hidden_password_form_count",
+      "min": 0,
+      "max": 100,
+      "type": "integer"
+    },
+    {
+      "name": "link_count",
+      "min": 0,
+      "max": 1000,
+      "type": "integer"
+    },
+    {
+      "name": "visible_url_mismatch_count",
+      "min": 0,
+      "max": 1000,
+      "type": "integer"
+    },
+    {
+      "name": "cross_host_link_count",
+      "min": 0,
+      "max": 1000,
+      "type": "integer"
+    },
+    {
+      "name": "coverage_is_partial",
+      "min": 0,
+      "max": 1,
+      "type": "integer"
+    },
+    {
+      "name": "checked_frame_count",
+      "min": -1,
+      "max": 10,
+      "type": "integer",
+      "missingValue": -1
+    },
+    {
+      "name": "skipped_frame_count",
+      "min": -1,
+      "max": 5000,
+      "type": "integer",
+      "missingValue": -1
+    },
+    {
+      "name": "visited_element_count",
+      "min": -1,
+      "max": 5000,
+      "type": "integer",
+      "missingValue": -1
+    }
+  ]
+}
