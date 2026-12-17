@@ -1,5 +1,63 @@
+# Dependencies and generated output
 node_modules/
+coverage/
+test-results/
+playwright-report/
+playwright/.cache/
 dist/
-.DS_Store
 *.log
+*.tsbuildinfo
+/evidence/*
+!/evidence/*.md
+
+# Browser profiles and downloads (never commit browsing data)
+prototype-browser-*/
+assignment3-mv3-*/
+hybrid-edge-ai-*/
+browser-profile*/
+chrome-profile*/
+.chromium/
+ms-playwright/
+.pw-browsers/
+user-data*/
+User Data/
+Default/
+
+# Local settings, secrets and credentials
 .env
+.env.*
+!.env.example
+.npmrc.local
+*.local
+*.local.*
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets*.json
+.vscode/*
+!.vscode/tasks.json
+!.vscode/extensions.json
+
+# Python tooling (not needed at stage 1)
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# OS, editor and temporary files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+*.swp
+*.swo
+*.tmp
+*.temp
+*.bak
+~$*
+tmp/
+temp/
+.cache/

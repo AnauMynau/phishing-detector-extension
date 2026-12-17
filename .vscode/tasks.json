@@ -1,0 +1,10 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {"label": "Project: doctor", "type": "shell", "command": "npm", "windows": {"command": "npm.cmd"}, "args": ["run", "doctor"], "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": []},
+    {"label": "Project: demo", "type": "shell", "command": "npm", "windows": {"command": "npm.cmd"}, "args": ["run", "demo"], "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": [], "isBackground": true},
+    {"label": "Project: all checks", "type": "shell", "command": "npm", "windows": {"command": "npm.cmd"}, "args": ["run", "check"], "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": [], "group": {"kind": "test", "isDefault": true}},
+    {"label": "Project: prepare ML fixture features", "type": "shell", "command": "npm", "windows": {"command": "npm.cmd"}, "args": ["run", "ml:fixtures"], "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": []},
+    {"label": "Project: Python data checks", "type": "shell", "command": "npm", "windows": {"command": "npm.cmd"}, "args": ["run", "test:ml-python"], "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": []}
+  ]
+}

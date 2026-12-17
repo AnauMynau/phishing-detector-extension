@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Page evidence scan</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="popup">
+  <main>
+    <header class="popup-heading">
+      <div class="heading-row">
+        <span class="app-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M12 3 20 6v6c0 4-4 7-8 9-4-2-8-5-8-9V6l8-3Z" stroke="currentColor" stroke-width="1.7"/><path d="M9 11h6M9 15h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </span>
+        <div>
+          <p class="eyebrow">On-device page check</p>
+          <h1>Page evidence scan</h1>
+        </div>
+      </div>
+      <p class="intro">Inspect this page for observable warning signs.</p>
+    </header>
+    <section class="scan-overview" aria-label="Scan information">
+      <p class="field-label" id="domain-label">Checked domain</p>
+      <p id="scan-domain" aria-labelledby="domain-label">Not scanned yet</p>
+      <div id="scan-status" data-state="ready" role="status" aria-live="polite" aria-atomic="true">
+        <p id="status">Ready to scan</p>
+        <p id="status-detail">No page is scanned until you request it.</p>
+      </div>
+      <dl class="scan-time-row">
+        <dt>Completed (local time)</dt>
+        <dd><time id="scan-time">Not completed</time></dd>
+      </dl>
+      <button id="scan" type="button" aria-controls="result">Scan this page</button>
+    </section>
+    <section id="result" aria-label="Scan result" aria-live="polite" aria-busy="false" hidden></section>
+    <footer class="privacy-note"><strong>No external analysis services.</strong> No passwords or input values are collected. A scan is a snapshot, not a safety guarantee.</footer>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

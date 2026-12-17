@@ -1,0 +1,24 @@
+{
+  "name": "explainable-phishing-readiness-prototype",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "doctor": "node scripts/doctor.cjs",
+    "demo": "node serve-demo.mjs",
+    "test": "node run-tests.mjs",
+    "test:browser": "node run-browser-verification.cjs",
+    "test:extension": "node run-extension-smoke.cjs",
+    "test:popup": "node run-popup-verification.cjs",
+    "test:coverage": "node run-coverage-verification.cjs",
+    "test:ml": "node ml/test-features.mjs",
+    "test:ml-python": "python -m unittest discover -s ml -p test_prepare_dataset.py",
+    "ml:fixtures": "node scripts/prepare-ml-fixtures.mjs",
+    "check": "npm run test && npm run test:browser && npm run test:extension && npm run test:popup && npm run test:coverage && npm run test:ml",
+    "interactive": "node start-interactive.cjs",
+    "manifest": "node build-manifest.mjs"
+  },
+  "engines": {"node": ">=20"},
+  "packageManager": "npm@11.6.2",
+  "devDependencies": {"playwright": "1.62.1"}
+}
