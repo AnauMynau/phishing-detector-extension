@@ -100,3 +100,7 @@ footer { margin-top: 22px; font-size: 13px; color: #52647d; }
 .rule-trace summary { cursor: pointer; width: fit-content; padding: 3px 0; }
 .rule-trace ul { padding-left: 18px; margin: 4px 0; }
 .rule-trace li[data-fired="true"] { font-weight: 600; }
+.plain-explanation { margin: 6px 0 12px; padding: 10px 12px; border-radius: 8px; background: #f7f4fb; font-size: 13px; line-height: 1.5; }
+.plain-explanation p { margin: 0; }
+.plain-explanation .explanation-source { margin-top: 6px; font-size: 11px; color: #5b5470; }
+.plain-explanation button.secondary { margin-top: 8px; font-size: 12px; padding: 6px 10px; }

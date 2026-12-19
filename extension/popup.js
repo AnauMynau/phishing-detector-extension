@@ -3,7 +3,9 @@ import {analyze, present} from './core/analyzer.js';
 import {renderResult, describeCoverage} from './core/render.js';
 import {combine, presentHybrid} from './core/hybrid.js';
 import {loadModel} from './core/rf.js';
-import {DISPLAY_CONDITION} from './study-config.js';
+import {DISPLAY_CONDITION, EXPLANATION_MODE} from './study-config.js';
+import {buildFacts, explain, templateExplanation} from './core/explain.js';
+import {renderExplanation} from './core/render.js';
 const button = document.querySelector('#scan');
 const status = document.querySelector('#status');
 const statusDetail = document.querySelector('#status-detail');
@@ -22,6 +24,39 @@ function getModel() {
   modelPromise ??= fetch('model/rf-model.json').then(response => response.ok ? response.json() : null)
     .then(json => (json ? loadModel(json) : null)).catch(() => null);
   return modelPromise;
+}
+const reasonNotes = {timeout: 'The on-device model took longer than 10 seconds.', llm_error: 'The on-device model failed.',
+  no_webgpu: '', no_gpu_adapter: ''};
+// Condition E only. Shows the template at once, then replaces it with the on-device model's
+// wording when that model is already downloaded and answers within the time limit.
+async function addExplanation(view, isCurrent) {
+  if (DISPLAY_CONDITION !== 'E' || EXPLANATION_MODE === 'off' || view.category === 'unavailable') return;
+  const facts = buildFacts(view);
+  renderExplanation(target, {text: templateExplanation(facts), source: 'template'});
+  if (EXPLANATION_MODE !== 'llm') return;
+  let llm;
+  try { llm = await import('./llm.js'); } catch { return; }
+  const support = await llm.llmSupport().catch(() => ({supported: false}));
+  if (!isCurrent() || !support.supported) return;
+  const run = async () => {
+    const engine = await llm.getEngine(report => {
+      if (isCurrent()) renderExplanation(target, {text: templateExplanation(facts), source: 'template',
+        note: `Preparing the on-device model: ${Math.round((report.progress || 0) * 100)}%.`});
+    });
+    if (!isCurrent()) return;
+    const result = await explain(facts, engine);
+    if (isCurrent()) renderExplanation(target, {text: result.text, source: result.source, note: reasonNotes[result.reason] || ''});
+  };
+  const fail = () => { if (isCurrent()) renderExplanation(target, {text: templateExplanation(facts), source: 'template', note: 'The on-device model could not be started.'}); };
+  if (support.cached) { run().catch(fail); return; }
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'secondary';
+  const size = support.vramMB ? ` (about ${(support.vramMB / 1024).toFixed(1)} GB, once)` : '';
+  button.textContent = `Download on-device AI explanations${size}`;
+  button.addEventListener('click', () => { button.disabled = true; run().catch(fail); }, {once: true});
+  renderExplanation(target, {text: templateExplanation(facts), source: 'template',
+    note: 'Optional: an on-device language model can rephrase this. Only the model files are downloaded; page data never leaves your device.', action: button});
 }
 let generation = 0;
 let scanTab = null;
@@ -155,7 +190,9 @@ button.addEventListener('click', async () => {
     if (!current()) return;
     const hybrid = combine(result, snapshot, model);
     const completedAt = new Date();
-    renderResult(target, presentHybrid(hybrid, DISPLAY_CONDITION));
+    const view = presentHybrid(hybrid, DISPLAY_CONDITION);
+    renderResult(target, view);
+    addExplanation(view, current).catch(() => {});
     target.hidden = false;
     domain.textContent = snapshot.page.hostname;
     completedTime.dateTime = completedAt.toISOString();

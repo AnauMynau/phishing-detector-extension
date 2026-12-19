@@ -96,7 +96,7 @@ function installChromeBoundary() {
     if(url.pathname==='/extension/model/rf-model.json') return route.fulfill({status:404,body:'No model in popup verification'});
     if(url.hostname==='popup-l.test' && url.pathname==='/extension/study-config.js') {
       report.network.fulfilledLocally++;
-      return route.fulfill({contentType:mime['.js'],body:"export const DISPLAY_CONDITION = 'L';"});
+      return route.fulfill({contentType:mime['.js'],body:"export const DISPLAY_CONDITION = 'L'; export const EXPLANATION_MODE = 'llm';"});
     }
     const relative = url.hostname==='fixture.test' ? path.join('fixtures',path.basename(url.pathname)) : url.pathname.replace(/^\/+/, '');
     const file = path.resolve(root,relative);
