@@ -10,8 +10,9 @@ const includedRoots = ['extension', 'fixtures', 'demo', 'scripts', '.vscode/task
   'run-extension-smoke.cjs', 'run-popup-verification.cjs', 'run-coverage-verification.cjs',
   'start-interactive.cjs', 'build-manifest.mjs',
   'ml/README.md', 'ml/.gitignore', 'ml/feature-schema.json', 'ml/prepare_dataset.py',
-  'ml/test-features.mjs', 'ml/test_prepare_dataset.py'];
-const sourceExtensions = new Set(['.js', '.cjs', '.mjs', '.json', '.html', '.css', '.md']);
+  'ml/test-features.mjs', 'ml/test_prepare_dataset.py', 'ml/train_rf.py', 'ml/report_table.py', 'ml/requirements.txt',
+  'ml/test-rf-parity.mjs', 'ml/test-hybrid.mjs', 'ml/test-explain.mjs', 'ml/crawler'];
+const sourceExtensions = new Set(['.js', '.cjs', '.mjs', '.json', '.html', '.css', '.md', '.py', '.txt']);
 async function add(file) {
   const body = await readFile(file);
   files.push({path: relative(root, file).replaceAll('\\', '/'), bytes: body.length,
@@ -27,12 +28,12 @@ async function visit(directory) {
   }
 }
 for (const name of includedRoots) {
-  if (['extension', 'fixtures', 'demo', 'scripts'].includes(name)) await visit(join(root, name));
+  if (['extension', 'fixtures', 'demo', 'scripts', 'ml/crawler'].includes(name)) await visit(join(root, name));
   else await add(join(root, name));
 }
 files.sort((a,b) => a.path.localeCompare(b.path));
 const sourceId = createHash('sha256').update(files.map(x => x.path + '\t' + x.sha256 + '\n').join('')).digest('hex');
-const manifest = {schemaVersion: 1, artifact: 'Explainable phishing prototype 0.2.0: bounded frame scope and ML preparation',
+const manifest = {schemaVersion: 1, artifact: 'Explainable phishing prototype 0.3.0: Random Forest, path contributions and on-device LLM explanations',
   identityKind: 'local SHA-256 source inventory, not a Git commit', sourceId, includedRoots,
   excluded: ['evidence/**', 'artifact-manifest.json', 'node_modules/**', '.git/**', 'ml/data/**', 'ml/models/**', 'browser profiles, secrets and temporary files'], files};
 await writeFile(new URL('./artifact-manifest.json', import.meta.url), JSON.stringify(manifest,null,2)+'\n');
