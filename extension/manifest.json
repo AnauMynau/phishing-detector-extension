@@ -3,7 +3,20 @@
   "name": "Explainable Phishing — Research Core",
   "version": "0.2.0",
   "description": "Manual on-device URL/DOM checks with bounded same-origin frame inspection and evidence-grounded results.",
-  "permissions": ["activeTab", "scripting"],
-  "action": {"default_title": "Scan current page", "default_popup": "popup.html"},
-  "content_security_policy": {"extension_pages": "script-src 'self'; object-src 'none'; connect-src 'self'"}
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_title": "Scan current page",
+    "default_popup": "popup.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; connect-src 'self' https://huggingface.co https://*.huggingface.co https://*.hf.co https://raw.githubusercontent.com"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "minimum_chrome_version": "124"
 }

@@ -150,3 +150,25 @@ export function renderResult(container, view) {
   add('p', view.action, 'action');
   add('p', view.limitations, 'limitations');
 }
+
+// Plain-language summary shown under the verdict (condition E only).
+export function renderExplanation(container, {text, source, note, action}) {
+  let box = container.querySelector('.plain-explanation');
+  if (!box) {
+    box = document.createElement('section');
+    box.className = 'plain-explanation';
+    box.setAttribute('aria-live', 'polite');
+    container.querySelector('.risk')?.after(box);
+  }
+  box.replaceChildren();
+  box.dataset.source = source;
+  const body = document.createElement('p');
+  body.textContent = text;
+  const meta = document.createElement('p');
+  meta.className = 'explanation-source';
+  meta.textContent = (source === 'llm' ? 'Written by an on-device language model from the findings below.'
+    : 'Standard explanation generated from the findings below.') + (note ? ` ${note}` : '');
+  box.append(body, meta);
+  if (action) box.append(action);
+  return box;
+}
