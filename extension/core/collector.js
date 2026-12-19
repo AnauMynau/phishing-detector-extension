@@ -21,6 +21,7 @@ export function collectDocument(doc = null, options = {}) {
   const result = {schemaVersion: 1, page, forms: [], links: [], passwordPresent: false,
     coverage: {status: 'complete', reasons: [], visitedElements: 0, sampledLinks: 0, sampledForms: 0,
       checkedDocuments: 0, checkedFrames: 0, skippedFrames: 0}};
+  const count = (text, pattern) => (String(text).match(pattern) || []).length;
   if (!page || !['http', 'https'].includes(page.scheme) || !doc.documentElement) {
     result.coverage = {...result.coverage, status: 'unavailable', reasons: ['unsupported_or_unavailable_document']};
     return result;
@@ -37,7 +38,22 @@ export function collectDocument(doc = null, options = {}) {
     } catch { reasons.add('visibility_unknown'); }
     return false;
   };
-  const topOrigin = new URL(doc.URL).origin;
+  const topURL = new URL(doc.URL);
+  const topOrigin = topURL.origin;
+  // Numeric summaries of the address only: the path, query and fragment themselves are never stored.
+  const cap = (value, max) => Math.min(max, value);
+  result.urlStats = {
+    urlLength: cap(topURL.href.length, 2048),
+    pathLength: cap(topURL.pathname.length, 2048),
+    pathDepth: cap(topURL.pathname.split('/').filter(Boolean).length, 64),
+    queryLength: cap(Math.max(0, topURL.search.length - 1), 2048),
+    queryParamCount: cap([...topURL.searchParams.keys()].length, 100),
+    specialCharCount: cap(count(topURL.pathname + topURL.search, /[@~%=&_!$*+,;]/g), 2048),
+    digitCount: cap(count(topURL.pathname + topURL.search, /[0-9]/g), 2048),
+    hasAtSymbol: Number(topURL.href.includes('@')),
+    hasDoubleSlashInPath: Number(topURL.pathname.includes('//'))
+  };
+  result.pageStats = {resources: 0, crossHostResources: 0, nullLinks: 0, inputs: 0};
   const documents = [{doc, depth: 0, hidden: false}];
   const seenDocuments = new Set([doc]);
   const formNodes = new Map();
@@ -103,7 +119,19 @@ export function collectDocument(doc = null, options = {}) {
         passwordNodes.push({input: node, context});
       }
       if ((tag === 'BUTTON' || tag === 'INPUT') && node.hasAttribute('formaction')) reasons.add('submitter_destination_override');
+      if (tag === 'INPUT') result.pageStats.inputs++;
+      const resource = tag === 'IMG' || tag === 'SCRIPT' || tag === 'IFRAME' || tag === 'AUDIO' || tag === 'VIDEO' || tag === 'SOURCE' || tag === 'EMBED'
+        ? node.getAttribute('src') : tag === 'LINK' ? node.getAttribute('href') : null;
+      if (resource) {
+        const target = safeURL(resource, currentDoc.baseURI);
+        if (target && ['http', 'https'].includes(target.scheme)) {
+          result.pageStats.resources++;
+          if (target.hostname !== page.hostname) result.pageStats.crossHostResources++;
+        }
+      }
       if (tag === 'A' && node.hasAttribute('href')) {
+        const rawHref = node.getAttribute('href').trim();
+        if (rawHref === '' || rawHref === '#' || /^javascript:/i.test(rawHref)) result.pageStats.nullLinks++;
         if (result.links.length >= limits.links) reasons.add('link_limit');
         else {
           const destination = safeURL(node.getAttribute('href'), currentDoc.baseURI);

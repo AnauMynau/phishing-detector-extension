@@ -1,6 +1,6 @@
 {
   "kind": "numeric_observation_feature_contract",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "snapshotSchemaVersion": 1,
   "features": [
     {
@@ -127,6 +127,103 @@
     },
     {
       "name": "visited_element_count",
+      "min": -1,
+      "max": 5000,
+      "type": "integer",
+      "missingValue": -1
+    },
+    {
+      "name": "page_has_nondefault_port",
+      "min": 0,
+      "max": 1,
+      "type": "integer"
+    },
+    {
+      "name": "url_length",
+      "min": -1,
+      "max": 2048,
+      "type": "integer",
+      "missingValue": -1
+    },
+    {
+      "name": "url_path_length",
+      "min": -1,
+      "max": 2048,
+      "type": "integer",
+      "missingValue": -1
+    },
+    {
+      "name": "url_path_depth",
+      "min": -1,
+      "max": 64,
+      "type": "integer",
+      "missingValue": -1
+    },
+    {
+      "name": "url_query_length",
+      "min": -1,
+      "max": 2048,
+      "type": "integer",
+      "missingValue": -1
+    },
+    {
+      "name": "url_query_param_count",
+      "min": -1,
+      "max": 100,
+      "type": "integer",
+      "missingValue": -1
+    },
+    {
+      "name": "url_special_char_count",
+      "min": -1,
+      "max": 2048,
+      "type": "integer",
+      "missingValue": -1
+    },
+    {
+      "name": "url_digit_count",
+      "min": -1,
+      "max": 2048,
+      "type": "integer",
+      "missingValue": -1
+    },
+    {
+      "name": "url_has_at_symbol",
+      "min": -1,
+      "max": 1,
+      "type": "integer",
+      "missingValue": -1
+    },
+    {
+      "name": "url_has_double_slash_path",
+      "min": -1,
+      "max": 1,
+      "type": "integer",
+      "missingValue": -1
+    },
+    {
+      "name": "resource_count",
+      "min": -1,
+      "max": 5000,
+      "type": "integer",
+      "missingValue": -1
+    },
+    {
+      "name": "cross_host_resource_count",
+      "min": -1,
+      "max": 5000,
+      "type": "integer",
+      "missingValue": -1
+    },
+    {
+      "name": "null_link_count",
+      "min": -1,
+      "max": 5000,
+      "type": "integer",
+      "missingValue": -1
+    },
+    {
+      "name": "input_count",
       "min": -1,
       "max": 5000,
       "type": "integer",

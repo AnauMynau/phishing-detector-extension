@@ -1,5 +1,5 @@
 // Preparation only: these numeric observations do not produce a risk verdict.
-export const FEATURE_SCHEMA_VERSION = '1.0.0';
+export const FEATURE_SCHEMA_VERSION = '2.0.0';
 const definitions = [
   ['page_is_http', 0, 1], ['hostname_length', 1, 253], ['hostname_label_count', 1, 254],
   ['hostname_digit_count', 0, 253], ['hostname_hyphen_count', 0, 253],
@@ -9,8 +9,18 @@ const definitions = [
   ['unsupported_password_destination_count', 0, 100], ['hidden_password_form_count', 0, 100],
   ['link_count', 0, 1000], ['visible_url_mismatch_count', 0, 1000],
   ['cross_host_link_count', 0, 1000], ['coverage_is_partial', 0, 1],
-  ['checked_frame_count', -1, 10], ['skipped_frame_count', -1, 5000], ['visited_element_count', -1, 5000]
+  ['checked_frame_count', -1, 10], ['skipped_frame_count', -1, 5000], ['visited_element_count', -1, 5000],
+  // Schema 2: numeric address summaries and page composition. -1 marks snapshots without them.
+  ['page_has_nondefault_port', 0, 1],
+  ['url_length', -1, 2048], ['url_path_length', -1, 2048], ['url_path_depth', -1, 64],
+  ['url_query_length', -1, 2048], ['url_query_param_count', -1, 100], ['url_special_char_count', -1, 2048],
+  ['url_digit_count', -1, 2048], ['url_has_at_symbol', -1, 1], ['url_has_double_slash_path', -1, 1],
+  ['resource_count', -1, 5000], ['cross_host_resource_count', -1, 5000], ['null_link_count', -1, 5000],
+  ['input_count', -1, 5000]
 ];
+const URL_STATS = [['urlLength', 2048], ['pathLength', 2048], ['pathDepth', 64], ['queryLength', 2048],
+  ['queryParamCount', 100], ['specialCharCount', 2048], ['digitCount', 2048], ['hasAtSymbol', 1], ['hasDoubleSlashInPath', 1]];
+const PAGE_STATS = [['resources', 5000], ['crossHostResources', 5000], ['nullLinks', 5000], ['inputs', 5000]];
 export const FEATURE_DEFINITIONS = Object.freeze(definitions.map(([name, min, max]) =>
   Object.freeze({name, min, max, type: 'integer', ...(min === -1 ? {missingValue: -1} : {})})));
 export const FEATURE_NAMES = Object.freeze(FEATURE_DEFINITIONS.map(item => item.name));
@@ -25,11 +35,16 @@ function location(value) {
   } catch { return null; }
 }
 
-function observedCount(coverage, name, max) {
-  if (!Object.hasOwn(coverage, name)) return -1;
-  const value = coverage[name];
-  if (!Number.isInteger(value) || value < 0 || value > max) throw new TypeError(`Invalid coverage count: ${name}`);
+function observedCount(record, name, max) {
+  if (!record || !Object.hasOwn(record, name)) return -1;
+  const value = record[name];
+  if (!Number.isInteger(value) || value < 0 || value > max) throw new TypeError(`Invalid observed count: ${name}`);
   return value;
+}
+function optionalStats(record, fields, label) {
+  if (record === undefined) return fields.map(() => -1);
+  if (!record || typeof record !== 'object' || Array.isArray(record)) throw new TypeError(`Invalid ${label}.`);
+  return fields.map(([name, max]) => observedCount(record, name, max));
 }
 
 export function extractFeatures(snapshot) {
@@ -88,7 +103,10 @@ export function extractFeatures(snapshot) {
     crossHostForms, unsupportedDestinations, hiddenForms, snapshot.links.length, mismatches,
     crossHostLinks, Number(snapshot.coverage.status === 'partial' || snapshot.coverage.reasons.length > 0),
     observedCount(snapshot.coverage, 'checkedFrames', 10), observedCount(snapshot.coverage, 'skippedFrames', 5000),
-    observedCount(snapshot.coverage, 'visitedElements', 5000)
+    observedCount(snapshot.coverage, 'visitedElements', 5000),
+    Number(page.port !== ''),
+    ...optionalStats(snapshot.urlStats, URL_STATS, 'URL statistics'),
+    ...optionalStats(snapshot.pageStats, PAGE_STATS, 'page statistics')
   ];
   return {schemaVersion: FEATURE_SCHEMA_VERSION, featureNames: [...FEATURE_NAMES], values};
 }
