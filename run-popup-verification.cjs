@@ -92,6 +92,8 @@ function installChromeBoundary() {
     if(!['popup-e.test','popup-l.test','fixture.test'].includes(url.hostname)) {
       report.network.blockedUnknown.push(url.origin+url.pathname);return route.abort('blockedbyclient');
     }
+    // Rules-only behaviour is verified here; model integration is covered by ml/test-hybrid.mjs.
+    if(url.pathname==='/extension/model/rf-model.json') return route.fulfill({status:404,body:'No model in popup verification'});
     if(url.hostname==='popup-l.test' && url.pathname==='/extension/study-config.js') {
       report.network.fulfilledLocally++;
       return route.fulfill({contentType:mime['.js'],body:"export const DISPLAY_CONDITION = 'L';"});

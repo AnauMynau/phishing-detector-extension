@@ -5,5 +5,5 @@
   "description": "Manual on-device URL/DOM checks with bounded same-origin frame inspection and evidence-grounded results.",
   "permissions": ["activeTab", "scripting"],
   "action": {"default_title": "Scan current page", "default_popup": "popup.html"},
-  "content_security_policy": {"extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'"}
+  "content_security_policy": {"extension_pages": "script-src 'self'; object-src 'none'; connect-src 'self'"}
 }

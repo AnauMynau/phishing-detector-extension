@@ -1,6 +1,8 @@
 import {collectDocument} from './core/collector.js';
 import {analyze, present} from './core/analyzer.js';
 import {renderResult, describeCoverage} from './core/render.js';
+import {combine, presentHybrid} from './core/hybrid.js';
+import {loadModel} from './core/rf.js';
 import {DISPLAY_CONDITION} from './study-config.js';
 const button = document.querySelector('#scan');
 const status = document.querySelector('#status');
@@ -14,6 +16,13 @@ const labels = {
   partial: 'Partially checked', unavailable: 'Scan unavailable',
   changed: 'Page changed — scan again'
 };
+// The model ships inside the extension package; it is read locally, never downloaded.
+let modelPromise = null;
+function getModel() {
+  modelPromise ??= fetch('model/rf-model.json').then(response => response.ok ? response.json() : null)
+    .then(json => (json ? loadModel(json) : null)).catch(() => null);
+  return modelPromise;
+}
 let generation = 0;
 let scanTab = null;
 let scanWindow = null;
@@ -142,8 +151,11 @@ button.addEventListener('click', async () => {
       return;
     }
 
+    const model = await getModel();
+    if (!current()) return;
+    const hybrid = combine(result, snapshot, model);
     const completedAt = new Date();
-    renderResult(target, present(result, DISPLAY_CONDITION));
+    renderResult(target, presentHybrid(hybrid, DISPLAY_CONDITION));
     target.hidden = false;
     domain.textContent = snapshot.page.hostname;
     completedTime.dateTime = completedAt.toISOString();
@@ -151,7 +163,7 @@ button.addEventListener('click', async () => {
       year: 'numeric', month: 'short', day: 'numeric',
       hour: '2-digit', minute: '2-digit', second: '2-digit', timeZoneName: 'short'
     }).format(completedAt);
-    setPhase(result.coverage.status === 'partial' ? 'partial' : 'complete', describeCoverage(result.coverage));
+    setPhase(hybrid.coverage.status === 'partial' ? 'partial' : 'complete', describeCoverage(result.coverage));
   } catch {
     if (current()) unavailable('Chrome could not provide access to this page. Reopen the extension from the page toolbar and try again; some protected pages cannot be inspected.');
   } finally {
