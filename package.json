@@ -11,7 +11,7 @@
     "test:extension": "node run-extension-smoke.cjs",
     "test:popup": "node run-popup-verification.cjs",
     "test:coverage": "node run-coverage-verification.cjs",
-    "test:ml": "node --test ml/test-features.mjs ml/crawler/test-crawler.mjs ml/test-rf-parity.mjs",
+    "test:ml": "node --test ml/test-features.mjs ml/crawler/test-crawler.mjs ml/test-rf-parity.mjs ml/test-hybrid.mjs",
     "test:ml-python": "python -m unittest discover -s ml -p test_prepare_dataset.py",
     "ml:fixtures": "node scripts/prepare-ml-fixtures.mjs",
     "check": "npm run test && npm run test:browser && npm run test:extension && npm run test:popup && npm run test:coverage && npm run test:ml",

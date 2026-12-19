@@ -18,6 +18,27 @@ const coverageReasons = {
   visibility_unknown: 'The visibility of some page elements could not be determined.'
 };
 
+export const FEATURE_LABELS = {
+  page_is_http: 'Page uses unencrypted HTTP', hostname_length: 'Length of the hostname',
+  hostname_label_count: 'Number of dot-separated parts in the hostname', hostname_digit_count: 'Digits in the hostname',
+  hostname_hyphen_count: 'Hyphens in the hostname', hostname_has_punycode: 'Internationalised (punycode) hostname',
+  hostname_is_ip: 'Hostname is an IP address', password_present: 'Password field present', form_count: 'Number of forms',
+  password_form_count: 'Forms with a password field', http_password_destination_count: 'Password forms submitting over HTTP',
+  cross_host_password_destination_count: 'Password forms submitting to another hostname',
+  unsupported_password_destination_count: 'Password forms with an unassessable destination',
+  hidden_password_form_count: 'Hidden password forms', link_count: 'Number of links',
+  visible_url_mismatch_count: 'Links whose visible address differs from the destination',
+  cross_host_link_count: 'Links to other hostnames', coverage_is_partial: 'Scan was partial',
+  checked_frame_count: 'Frames inspected', skipped_frame_count: 'Frames skipped', visited_element_count: 'Elements on the page',
+  page_has_nondefault_port: 'Non-standard port in the address', url_length: 'Length of the address',
+  url_path_length: 'Length of the address path', url_path_depth: 'Depth of the address path',
+  url_query_length: 'Length of the address query', url_query_param_count: 'Number of query parameters',
+  url_special_char_count: 'Special characters in the address', url_digit_count: 'Digits in the address path and query',
+  url_has_at_symbol: '“@” in the address', url_has_double_slash_path: '“//” inside the address path',
+  resource_count: 'Number of loaded resources', cross_host_resource_count: 'Resources loaded from other hostnames',
+  null_link_count: 'Links that go nowhere (“#” or script)', input_count: 'Number of input fields'
+};
+
 export function describeCoverage(coverage) {
   if (coverage.status === 'complete') {
     return 'The supported snapshot was checked. This does not cover every page behaviour.';
@@ -91,6 +112,39 @@ export function renderResult(container, view) {
       li.append(reason, caveat, trace);
       list.append(li);
     }
+  }
+  if (view.model?.status === 'ok') {
+    add('h3', 'Model estimate', 'result-heading');
+    const percent = value => `${Math.round(value * 100)}%`;
+    add('p', `The on-device model estimates a ${percent(view.model.probability)} phishing likelihood `
+      + `(decision threshold ${percent(view.model.threshold)}).`, 'model-estimate');
+    if (view.model.top?.length) {
+      const list = add('ul', '', 'contributions');
+      for (const item of view.model.top) {
+        const li = document.createElement('li');
+        li.dataset.direction = item.contribution > 0 ? 'up' : 'down';
+        const points = Math.abs(item.contribution * 100).toFixed(1);
+        li.textContent = `${FEATURE_LABELS[item.feature] || item.feature} (value ${item.value}): `
+          + `${item.contribution > 0 ? 'raised' : 'lowered'} the estimate by ${points} points`;
+        list.append(li);
+      }
+      add('p', 'Path contributions show how each feature moved this model’s estimate. They describe the model, not proof about the site.', 'caveat');
+    }
+  } else if (view.model?.status === 'not_installed' || view.model?.status === 'error') {
+    add('p', view.model.status === 'error' ? 'The on-device model could not run on this snapshot; the result uses rules only.'
+      : 'No on-device model is installed; the result uses rules only.', 'model-estimate');
+  }
+  if (view.trace?.length) {
+    const details = add('details', '', 'rule-trace');
+    const summary = document.createElement('summary'); summary.textContent = 'How the rules were applied';
+    const list = document.createElement('ul');
+    for (const rule of view.trace) {
+      const li = document.createElement('li');
+      li.dataset.fired = String(rule.fired);
+      li.textContent = `${rule.ruleId} · ${rule.title}: ${rule.fired ? `matched (${rule.observations.join(', ')})` : 'not matched'}`;
+      list.append(li);
+    }
+    details.append(summary, list);
   }
   add('h3', 'What to do', 'result-heading');
   add('p', view.action, 'action');

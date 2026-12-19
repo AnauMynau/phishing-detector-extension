@@ -91,3 +91,12 @@ footer { margin-top: 22px; font-size: 13px; color: #52647d; }
   .app-mark, #scan-status, .scope-grid > div, .action { border: 1px solid CanvasText; }
   button:focus-visible, select:focus-visible, summary:focus-visible { outline-color: Highlight; }
 }
+.model-estimate { margin: 6px 0; font-size: 13px; line-height: 1.5; }
+.contributions { margin: 4px 0 8px; padding-left: 18px; font-size: 13px; line-height: 1.5; }
+.contributions + .caveat { font-size: 12px; line-height: 1.5; }
+.contributions li[data-direction="up"]::marker { content: "▲ "; color: #b3261e; }
+.contributions li[data-direction="down"]::marker { content: "▼ "; color: #1b6e3a; }
+.rule-trace { margin: 8px 0; font-size: 12px; color: #47627f; }
+.rule-trace summary { cursor: pointer; width: fit-content; padding: 3px 0; }
+.rule-trace ul { padding-left: 18px; margin: 4px 0; }
+.rule-trace li[data-fired="true"] { font-weight: 600; }
