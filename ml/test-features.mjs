@@ -17,7 +17,7 @@ test('Python schema and JavaScript feature order/bounds agree exactly', async ()
   assert.deepEqual(schema.features, FEATURE_DEFINITIONS);
   const features = extractFeatures(snapshot());
   assert.deepEqual(features.featureNames, FEATURE_NAMES);
-  assert.equal(features.values.length, 21);
+  assert.equal(features.values.length, 35);
   assert.ok(features.values.every(Number.isInteger));
 });
 
@@ -41,6 +41,24 @@ test('Missing frame counters are explicitly unknown, not falsely zero', () => {
   assert.equal(counts.checked_frame_count, -1); assert.equal(counts.skipped_frame_count, -1);
   assert.equal(counts.visited_element_count, -1); assert.equal(counts.coverage_is_partial, 1);
   assert.throws(() => extractFeatures(snapshot({coverage: {status: 'complete', reasons: [], checkedFrames: -1}})));
+});
+
+test('Schema 2 URL and page statistics are numeric, bounded and -1 when absent', () => {
+  const absent = indexed(extractFeatures(snapshot()));
+  for (const name of ['url_length', 'url_path_depth', 'url_has_at_symbol', 'resource_count', 'null_link_count', 'input_count']) {
+    assert.equal(absent[name], -1, name);
+  }
+  assert.equal(absent.page_has_nondefault_port, 0);
+  const urlStats = {urlLength: 60, pathLength: 20, pathDepth: 3, queryLength: 9, queryParamCount: 2,
+    specialCharCount: 4, digitCount: 5, hasAtSymbol: 1, hasDoubleSlashInPath: 0};
+  const pageStats = {resources: 12, crossHostResources: 7, nullLinks: 3, inputs: 4};
+  const present = indexed(extractFeatures(snapshot({page: {scheme: 'https', hostname: 'example.test', port: '8443'}, urlStats, pageStats})));
+  assert.equal(present.page_has_nondefault_port, 1);
+  assert.equal(present.url_length, 60); assert.equal(present.url_query_param_count, 2);
+  assert.equal(present.url_has_at_symbol, 1); assert.equal(present.cross_host_resource_count, 7);
+  assert.equal(present.null_link_count, 3); assert.equal(present.input_count, 4);
+  assert.throws(() => extractFeatures(snapshot({urlStats: {...urlStats, urlLength: 5000}})));
+  assert.throws(() => extractFeatures(snapshot({pageStats: [1, 2]})));
 });
 
 test('IP and IDN features record structure without claiming these domains are malicious', () => {
