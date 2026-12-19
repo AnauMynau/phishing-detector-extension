@@ -1,4 +1,4 @@
-export const CORE_VERSION = '0.2.0';
+export const CORE_VERSION = '0.3.0';
 export const LIMITATIONS = 'This snapshot checks declared URLs and selected DOM metadata in the page and accessible same-origin HTTP(S) frames. It cannot prove intent or observe JavaScript-intercepted submissions, shadow roots, future changes or unscanned frames. No reputation database or ML model is used.';
 const validHost = value => typeof value === 'string' && value.length > 0 && value.length <= 253 && !/[\s/@?#]/.test(value);
 const safeLocation = value => value && ['http', 'https'].includes(value.scheme) && validHost(value.hostname)

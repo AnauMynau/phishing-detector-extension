@@ -95,7 +95,7 @@ test('Scope counters survive presentation without accepting raw strings or unrel
 });
 test('Manifest names 15 distinct authored fixtures with independent expected outcomes', () => {
   // File content is checked below using async I/O; this verifies the contract after loading.
-  assert.equal(CORE_VERSION,'0.2.0');
+  assert.equal(CORE_VERSION,'0.3.0');
 });
 const manifest = JSON.parse(await readFile(new URL('./fixtures/manifest.json',import.meta.url),'utf8'));
 try {
