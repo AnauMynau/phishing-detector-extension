@@ -72,5 +72,6 @@ export function present(result, condition = 'E') {
   if (!['E', 'L'].includes(condition)) throw new Error('Display condition must be E or L.');
   return {condition, category: result.category, label: result.label, coverage: result.coverage,
     action: result.action, limitations: result.limitations,
+    ...(result.mlStatus ? {mlStatus: result.mlStatus} : {}),
     explanation: condition === 'E' ? result.evidence : []};
 }

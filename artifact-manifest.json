@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "artifact": "Explainable phishing prototype 0.2.0: bounded frame scope and ML preparation",
   "identityKind": "local SHA-256 source inventory, not a Git commit",
-  "sourceId": "0d92a4314958c3be9ee916a2f87ff83d20d680da8e693aec9f1df2609a466cc9",
+  "sourceId": "bbf740080a824fc859e2fbec0b6009bbd3c246e9ea2e20365ba749f3e2cce85b",
   "includedRoots": [
     "extension",
     "fixtures",
@@ -21,6 +21,8 @@
     "run-extension-smoke.cjs",
     "run-popup-verification.cjs",
     "run-coverage-verification.cjs",
+    "run-thin-slice.cjs",
+    "tests/hybrid.test.mjs",
     "start-interactive.cjs",
     "build-manifest.mjs",
     "ml/README.md",
@@ -42,8 +44,8 @@
   "files": [
     {
       "path": ".gitignore",
-      "bytes": 824,
-      "sha256": "c5738d195860e7172eb3b24d4cc234ea090711efa81c47062984d1f17621e9dc"
+      "bytes": 839,
+      "sha256": "aa93c49dad4998486bb4b2ae66c7c0e78261808a0f5b120ae00c766d7f4485d0"
     },
     {
       "path": ".npmrc",
@@ -62,8 +64,8 @@
     },
     {
       "path": "build-manifest.mjs",
-      "bytes": 2507,
-      "sha256": "1c5c7624431ddac53cc60435bf0386c9a12d02d4b5fded05ee532f51eacbf101"
+      "bytes": 2554,
+      "sha256": "bc25fc463cbfc0cbaa614988264338270069f0010a8dedadf7ba3f73fd7723b2"
     },
     {
       "path": "demo/demo.js",
@@ -77,8 +79,8 @@
     },
     {
       "path": "extension/core/analyzer.js",
-      "bytes": 6522,
-      "sha256": "8c035278d158746c893534ebb351dd355c64ffbd91a95e3c94e6cca3c3e35a1e"
+      "bytes": 6583,
+      "sha256": "80bb2a1417d326a515397e00d8753d4d59f9d6b2e0ab6ba450f3bd9869a2b907"
     },
     {
       "path": "extension/core/collector.js",
@@ -91,9 +93,34 @@
       "sha256": "97145bea7e1212f5b3591470bca6218515e29036ece99b645a1d5e7dfd7fd411"
     },
     {
+      "path": "extension/core/infer.js",
+      "bytes": 886,
+      "sha256": "096edd859fbcb34aa598b38da9ad278eeac7f259fbc3830f825150f363181791"
+    },
+    {
+      "path": "extension/core/model-guard.js",
+      "bytes": 989,
+      "sha256": "38399d7b669ae3dc2690a6cb5dfb0ea026a6400ca3eaad6d8b4a1d5cb7e4c887"
+    },
+    {
+      "path": "extension/core/model-hash.js",
+      "bytes": 135,
+      "sha256": "01f08511cf093fac23e5ae700bcfef9a4f8ee9da9d7e444a703f8d9b9174eae4"
+    },
+    {
+      "path": "extension/core/model.js",
+      "bytes": 269989,
+      "sha256": "41af70741881951676bb77a28ea20940feff283d2cbfde2c2f6f71193d6bdb93"
+    },
+    {
+      "path": "extension/core/policy.js",
+      "bytes": 2376,
+      "sha256": "989f9cee15e74e48f990f38d8d849be03d3f786e5e4e4fdfe7187b25db07d6fc"
+    },
+    {
       "path": "extension/core/render.js",
-      "bytes": 5209,
-      "sha256": "7241c66429045f8dcbffaa1a819966bed0c0c5706ba052ac6d75c8ea231ea6ff"
+      "bytes": 5508,
+      "sha256": "e2558c6dc4943f55cb423602f32f54f74e9a12ad39eabe8f0e51ccdf9261da9d"
     },
     {
       "path": "extension/manifest.json",
@@ -107,13 +134,13 @@
     },
     {
       "path": "extension/popup.js",
-      "bytes": 6398,
-      "sha256": "ff52ea1ebc60cf136eddcf2b04e4b5e4776c4af7423d0f0165db37fb74478d99"
+      "bytes": 6629,
+      "sha256": "15d23be0b14285334ac866a7509ff196e406451aa0b001d35adbd1218cd8749a"
     },
     {
       "path": "extension/study-config.js",
-      "bytes": 132,
-      "sha256": "7d3eb6556f5d3c307e8d30ef376543b813f64bff362f41b41a9d7e0115d8a77a"
+      "bytes": 290,
+      "sha256": "ee3a3955517558434d5d6cb3b11d0aa51a863933d1314f1ff66a9d9bb63b9d5f"
     },
     {
       "path": "extension/styles.css",
@@ -237,13 +264,13 @@
     },
     {
       "path": "package.json",
-      "bytes": 1008,
-      "sha256": "425754e1ab4facca52373346a56231a8de53d5c4020cfff1cff2f7dc675a6c8d"
+      "bytes": 1154,
+      "sha256": "b038e547a53e7d5101b98c4fdeee0f66e775e35f6bd6c6a6106cea1a96a89d03"
     },
     {
       "path": "README.md",
-      "bytes": 34970,
-      "sha256": "cfdd62c707ca04036b57b0eb47a0ca166b11f68800b317c778e19914490f4ecf"
+      "bytes": 35785,
+      "sha256": "0d124d433d7f0ee89688e2e257179495686d401d389f5d583c47ead8e9ec819f"
     },
     {
       "path": "run-browser-verification.cjs",
@@ -262,13 +289,18 @@
     },
     {
       "path": "run-popup-verification.cjs",
-      "bytes": 22749,
-      "sha256": "440266bda091a3671405347ebda51cc1ea9627433fb7c395dd7fb43dfe905a31"
+      "bytes": 22782,
+      "sha256": "74ca6f41fcb8c5d6a5793c11e1a072ed60e78539c243ab47822a49565e0a2aee"
     },
     {
       "path": "run-tests.mjs",
       "bytes": 9039,
       "sha256": "bfa401aade0b6adb44b5a120eacf4e4fa93aac247bfa656c40e18bc78845cf66"
+    },
+    {
+      "path": "run-thin-slice.cjs",
+      "bytes": 7127,
+      "sha256": "6567ba4af81c24e7327aba347b5f3abfba00c9ad00981ab78368bdc7f92f88a9"
     },
     {
       "path": "scripts/browser-runtime.cjs",
@@ -294,6 +326,11 @@
       "path": "start-interactive.cjs",
       "bytes": 3339,
       "sha256": "c70da75ebde7ae94c66ca0f88a316d47998afc349703e5ad0d22773b5164c05e"
+    },
+    {
+      "path": "tests/hybrid.test.mjs",
+      "bytes": 4804,
+      "sha256": "53679888e98fcf15532430b874485076778844ebcaaad9117de3dc69d90cb74d"
     }
   ]
 }

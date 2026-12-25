@@ -1,0 +1,16 @@
+{ vectors: 2000, maxAbsDiff: 0, classMismatches: 0 }
+{ bytes: 295173 }
+{ medianMs: 0.0036000000000058208, p95Ms: 0.004599999999996385 }
+✔ parity with sklearn (diff <= 1e-6, same class) (13.2939ms)
+✔ artifact size <= 2 MB (0.5954ms)
+✔ median inference <= 20 ms (5.6457ms)
+✔ wrong vector length is rejected (0.4287ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 125.914
+browser 159.0.8154.59 {"meanMs":0.0045,"staticImport":true,"ownFileFetchBlocked":false,"externalFetchBlocked":true} externalHits 0

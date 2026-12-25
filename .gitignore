@@ -9,6 +9,7 @@ dist/
 *.tsbuildinfo
 /evidence/*
 !/evidence/*.md
+!/evidence/a2/
 
 # Browser profiles and downloads (never commit browsing data)
 prototype-browser-*/

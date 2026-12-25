@@ -1,0 +1,443 @@
+A2 thin slice on top of B0, npm run check, 25 Dec 2026, by Claude (AI assistant), same environment as poc-log.txt.
+
+> explainable-phishing-readiness-prototype@0.2.0 check
+> npm run test && npm run test:browser && npm run test:extension && npm run test:popup && npm run test:coverage && npm run test:ml && npm run test:hybrid && npm run test:slice
+
+
+> explainable-phishing-readiness-prototype@0.2.0 test
+> node run-tests.mjs
+
+{
+  "artifact": "Assignment 3 functional readiness core",
+  "version": "0.2.0",
+  "ranAt": "2026-12-25T15:36:23.122Z",
+  "environment": {
+    "node": "v22.24.0",
+    "platform": "linux",
+    "architecture": "x64"
+  },
+  "scope": "Deterministic core contracts and inert fixture integrity. Does not execute browser DOM or establish real-world detection accuracy.",
+  "passed": 17,
+  "total": 17,
+  "checks": [
+    {
+      "name": "No concern in a complete limited snapshot is low observed risk, not a safety guarantee",
+      "passed": true
+    },
+    {
+      "name": "HTTPS same-host password form does not trigger a hostname warning",
+      "passed": true
+    },
+    {
+      "name": "An HTTP credential destination is high even when the page is HTTPS",
+      "passed": true
+    },
+    {
+      "name": "A legitimate provider example produces a qualified caution, not a maliciousness claim",
+      "passed": true
+    },
+    {
+      "name": "Same registrable-domain subdomains are intentionally still different exact hostnames",
+      "passed": true
+    },
+    {
+      "name": "A displayed URL/destination mismatch is a caution with declared-destination limitation",
+      "passed": true
+    },
+    {
+      "name": "Plain labels and hidden URL labels do not trigger visible-URL mismatch",
+      "passed": true
+    },
+    {
+      "name": "HTTP document with password controls is high even with an HTTPS target",
+      "passed": true
+    },
+    {
+      "name": "A hidden same-host credential form alone is contextual, not a risk verdict",
+      "passed": true
+    },
+    {
+      "name": "Caps and unknown submission context cannot be mistaken for low risk",
+      "passed": true
+    },
+    {
+      "name": "A real observed concern remains high when coverage is incomplete",
+      "passed": true
+    },
+    {
+      "name": "Unavailable and malformed inputs fail closed to unavailable without throwing",
+      "passed": true
+    },
+    {
+      "name": "E/L share detector category, coverage, actions and limitations; only E reveals reasons",
+      "passed": true
+    },
+    {
+      "name": "Returned output does not retain extraneous raw input fields or supplied evidence IDs",
+      "passed": true
+    },
+    {
+      "name": "Frame provenance accepts only the current exact origin and retains no private extras",
+      "passed": true
+    },
+    {
+      "name": "Scope counters survive presentation without accepting raw strings or unrelated fields",
+      "passed": true
+    },
+    {
+      "name": "Manifest names 15 distinct authored fixtures with independent expected outcomes",
+      "passed": true
+    }
+  ]
+}
+
+> explainable-phishing-readiness-prototype@0.2.0 test:browser
+> node run-browser-verification.cjs
+
+{
+  "summary": {
+    "passed": 21,
+    "failed": 0,
+    "total": 21
+  },
+  "browser": "159.0.8154.112",
+  "report": "evidence/browser-verification.json"
+}
+
+> explainable-phishing-readiness-prototype@0.2.0 test:extension
+> node run-extension-smoke.cjs
+
+{
+  "generatedAt": "2026-12-25T15:36:26.068Z",
+  "kind": "isolated_actual_unpacked_MV3_smoke_test",
+  "environment": {
+    "node": "v22.24.0",
+    "playwright": "1.62.1",
+    "executable": "/usr/bin/google-chrome",
+    "browser": "159.0.8154.112"
+  },
+  "scope": "Load unpacked MV3 extension in a fresh automated browser, boot its actual popup, click scan without a toolbar activeTab grant, verify safe unavailable handling.",
+  "limitation": "This does not verify toolbar-driven activeTab grants, scanning of a user-selected web tab, Web Store installation or all Chrome/Edge versions.",
+  "status": "PASS",
+  "runnerSha256": "813a6f041b0470ce733b79cff0f3de9a88768c4a3ff3f8551b0933fea15b5c75",
+  "manifestSha256": "48b277bdad40e58de0c6163989dfd68e9f96b36aa6a197b6bb96d094b9ebd749",
+  "extensionSourceSha256": {
+    "manifest.json": "48b277bdad40e58de0c6163989dfd68e9f96b36aa6a197b6bb96d094b9ebd749",
+    "popup.html": "8847e8eed55479e49e064bd559b44746bdb0d7656b12f3326d79ca32d49a4449",
+    "popup.js": "15d23be0b14285334ac866a7509ff196e406451aa0b001d35adbd1218cd8749a",
+    "study-config.js": "ee3a3955517558434d5d6cb3b11d0aa51a863933d1314f1ff66a9d9bb63b9d5f",
+    "styles.css": "4cae8742b1845217f360ee3fb4924946194989f60280a93a04f953c9d79e8875",
+    "core/collector.js": "68ed8aa9ff62dafae5e3aeaa75d59a59f0cc8dd077d57ae28ff093f6c46b4137",
+    "core/analyzer.js": "80bb2a1417d326a515397e00d8753d4d59f9d6b2e0ab6ba450f3bd9869a2b907",
+    "core/render.js": "e2558c6dc4943f55cb423602f32f54f74e9a12ad39eabe8f0e51ccdf9261da9d"
+  },
+  "profilePolicy": "New temporary persistent profile, created only for this run and removed after browser shutdown; no existing user profile.",
+  "extensionId": "johnldjfpmbadbbalebfchkeofopibdg",
+  "actualManifest": {
+    "manifest_version": 3,
+    "name": "Explainable Phishing — Research Core",
+    "version": "0.2.0",
+    "permissions": [
+      "activeTab",
+      "scripting"
+    ]
+  },
+  "screenshot": {
+    "file": "evidence/browser-mv3-unavailable.png",
+    "sha256": "329a48dbf7151796fc75d5a88c8eb475fc2b5340be4e5865cee28bdca6e6681f",
+    "origin": "Actual loaded extension popup after its scan button was clicked."
+  },
+  "observedStatus": "Scan unavailable",
+  "uncaughtPageErrors": [],
+  "finishedAt": "2026-12-25T15:36:26.460Z"
+}
+
+> explainable-phishing-readiness-prototype@0.2.0 test:popup
+> node run-popup-verification.cjs
+
+{
+  "summary": {
+    "passed": 20,
+    "failed": 0,
+    "total": 20
+  },
+  "browser": "159.0.8154.112",
+  "report": "evidence/popup-verification.json",
+  "scope": "Not a native toolbar / activeTab integration test, live-site accuracy benchmark or participant study. Chrome APIs are mocked at the popup boundary; the separate MV3 smoke checks actual extension loading."
+}
+
+> explainable-phishing-readiness-prototype@0.2.0 test:coverage
+> node run-coverage-verification.cjs
+
+{
+  "summary": {
+    "passed": 22,
+    "failed": 0,
+    "total": 22
+  },
+  "browser": "159.0.8154.112",
+  "report": "evidence/coverage-verification.json"
+}
+
+> explainable-phishing-readiness-prototype@0.2.0 test:ml
+> node ml/test-features.mjs
+
+TAP version 13
+# Subtest: Python schema and JavaScript feature order/bounds agree exactly
+ok 1 - Python schema and JavaScript feature order/bounds agree exactly
+  ---
+  duration_ms: 3.256963
+  type: 'test'
+  ...
+# Subtest: Observed password forms, transport and links produce numeric counts, never a verdict
+ok 2 - Observed password forms, transport and links produce numeric counts, never a verdict
+  ---
+  duration_ms: 0.381483
+  type: 'test'
+  ...
+# Subtest: Missing frame counters are explicitly unknown, not falsely zero
+ok 3 - Missing frame counters are explicitly unknown, not falsely zero
+  ---
+  duration_ms: 0.207317
+  type: 'test'
+  ...
+# Subtest: IP and IDN features record structure without claiming these domains are malicious
+ok 4 - IP and IDN features record structure without claiming these domains are malicious
+  ---
+  duration_ms: 0.390957
+  type: 'test'
+  ...
+# Subtest: Unsupported, malformed and cross-origin mixed observations are rejected
+ok 5 - Unsupported, malformed and cross-origin mixed observations are rejected
+  ---
+  duration_ms: 0.263677
+  type: 'test'
+  ...
+# Subtest: Feature extraction is deterministic, ignores E/L and does not touch values or retain secrets
+ok 6 - Feature extraction is deterministic, ignores E/L and does not touch values or retain secrets
+  ---
+  duration_ms: 0.55085
+  type: 'test'
+  ...
+# Subtest: Fixture export preserves missing labels, strips raw fields and rejects missing/failed observations
+ok 7 - Fixture export preserves missing labels, strips raw fields and rejects missing/failed observations
+  ---
+  duration_ms: 6.284384
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15.188625
+
+> explainable-phishing-readiness-prototype@0.2.0 test:hybrid
+> node --test tests/hybrid.test.mjs
+
+TAP version 13
+# { snapshots: 1000, raisedToCaution: 84 }
+# Subtest: AT-13 hybrid category is never below the rules-only category (1,000 random snapshots)
+ok 1 - AT-13 hybrid category is never below the rules-only category (1,000 random snapshots)
+  ---
+  duration_ms: 32.39831
+  type: 'test'
+  ...
+# Subtest: AT-14 partial coverage with a low model score stays insufficient coverage
+ok 2 - AT-14 partial coverage with a low model score stays insufficient coverage
+  ---
+  duration_ms: 0.190327
+  type: 'test'
+  ...
+# Subtest: AT-16 E and L views agree on everything except the explanation
+ok 3 - AT-16 E and L views agree on everything except the explanation
+  ---
+  duration_ms: 0.130625
+  type: 'test'
+  ...
+# Subtest: AT-21 wrong schema, wrong hash or a missing file gives rules only and no exception
+ok 4 - AT-21 wrong schema, wrong hash or a missing file gives rules only and no exception
+  ---
+  duration_ms: 13.975914
+  type: 'test'
+  ...
+# Subtest: Unavailable pages are not scored
+ok 5 - Unavailable pages are not scored
+  ---
+  duration_ms: 0.146559
+  type: 'test'
+  ...
+# Subtest: Packaged evaluator matches scikit-learn; contributions add up to the prediction
+ok 6 - Packaged evaluator matches scikit-learn; contributions add up to the prediction
+  ---
+  duration_ms: 18.131566
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 109.366648
+
+> explainable-phishing-readiness-prototype@0.2.0 test:slice
+> node run-thin-slice.cjs
+
+{
+  "generatedAt": "2026-12-25T15:36:33.026Z",
+  "scope": "Synthetic placeholder model: categories raised by it have no detection meaning.",
+  "environment": {
+    "node": "v22.24.0",
+    "playwright": "1.62.1",
+    "browser": "159.0.8154.112",
+    "platform": "linux"
+  },
+  "extensionRequests": [],
+  "rows": [
+    {
+      "fixture": "01-benign",
+      "rules": "low",
+      "hybrid": "low",
+      "coverage": "Coverage: supported snapshot checked",
+      "evidence": [],
+      "scanMs": 80.6
+    },
+    {
+      "fixture": "02-same-host-login",
+      "rules": "low",
+      "hybrid": "low",
+      "coverage": "Coverage: supported snapshot checked",
+      "evidence": [],
+      "scanMs": 80.4
+    },
+    {
+      "fixture": "03-http-form",
+      "rules": "high",
+      "hybrid": "high",
+      "coverage": "Coverage: supported snapshot checked",
+      "evidence": [
+        "A3-R01"
+      ],
+      "scanMs": 77.8
+    },
+    {
+      "fixture": "04-legitimate-provider",
+      "rules": "caution",
+      "hybrid": "caution",
+      "coverage": "Coverage: supported snapshot checked",
+      "evidence": [
+        "A3-R02"
+      ],
+      "scanMs": 72.2
+    },
+    {
+      "fixture": "05-url-label-mismatch",
+      "rules": "caution",
+      "hybrid": "caution",
+      "coverage": "Coverage: supported snapshot checked",
+      "evidence": [
+        "A3-R03"
+      ],
+      "scanMs": 73
+    },
+    {
+      "fixture": "06-http-page",
+      "rules": "high",
+      "hybrid": "high",
+      "coverage": "Coverage: supported snapshot checked",
+      "evidence": [
+        "A3-R04",
+        "page_is_http",
+        "cross_host_link_count",
+        "unsupported_password_destination_count"
+      ],
+      "scanMs": 72
+    },
+    {
+      "fixture": "07-hidden-form",
+      "rules": "low",
+      "hybrid": "low",
+      "coverage": "Coverage: supported snapshot checked",
+      "evidence": [
+        "A3-O01"
+      ],
+      "scanMs": 73.2
+    },
+    {
+      "fixture": "08-scripted-submit",
+      "rules": "indeterminate",
+      "hybrid": "indeterminate",
+      "coverage": "Coverage: partially checked",
+      "evidence": [],
+      "scanMs": 75.5
+    },
+    {
+      "fixture": "09-unscanned-frame",
+      "rules": "low",
+      "hybrid": "low",
+      "coverage": "Coverage: supported snapshot checked",
+      "evidence": [],
+      "scanMs": 77.7
+    },
+    {
+      "fixture": "10-unsupported-action",
+      "rules": "indeterminate",
+      "hybrid": "indeterminate",
+      "coverage": "Coverage: partially checked",
+      "evidence": [],
+      "scanMs": 72.8
+    },
+    {
+      "fixture": "11-cap",
+      "rules": "high",
+      "hybrid": "high",
+      "coverage": "Coverage: supported snapshot checked",
+      "evidence": [
+        "A3-R01"
+      ],
+      "scanMs": 70.5
+    },
+    {
+      "fixture": "12-plain-link-label",
+      "rules": "low",
+      "hybrid": "low",
+      "coverage": "Coverage: supported snapshot checked",
+      "evidence": [],
+      "scanMs": 78.5
+    },
+    {
+      "fixture": "13-cross-origin-frame",
+      "rules": "indeterminate",
+      "hybrid": "indeterminate",
+      "coverage": "Coverage: partially checked",
+      "evidence": [],
+      "scanMs": 78.6
+    },
+    {
+      "fixture": "14-same-origin-frame-risk",
+      "rules": "high",
+      "hybrid": "high",
+      "coverage": "Coverage: supported snapshot checked",
+      "evidence": [
+        "A3-R01"
+      ],
+      "scanMs": 76.8
+    },
+    {
+      "fixture": "15-sandboxed-frame",
+      "rules": "indeterminate",
+      "hybrid": "indeterminate",
+      "coverage": "Coverage: partially checked",
+      "evidence": [],
+      "scanMs": 76.5
+    }
+  ],
+  "status": "PASS"
+}
+exit 0

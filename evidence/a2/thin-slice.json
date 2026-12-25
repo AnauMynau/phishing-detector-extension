@@ -1,0 +1,151 @@
+{
+  "generatedAt": "2026-12-25T18:24:03.769Z",
+  "scope": "Synthetic placeholder model: categories raised by it have no detection meaning.",
+  "environment": {
+    "node": "v24.15.0",
+    "playwright": "1.62.1",
+    "browser": "159.0.8154.59",
+    "platform": "win32"
+  },
+  "extensionRequests": [],
+  "rows": [
+    {
+      "fixture": "01-benign",
+      "rules": "low",
+      "hybrid": "low",
+      "coverage": "Coverage: supported snapshot checked",
+      "evidence": [],
+      "scanMs": 87.9
+    },
+    {
+      "fixture": "02-same-host-login",
+      "rules": "low",
+      "hybrid": "low",
+      "coverage": "Coverage: supported snapshot checked",
+      "evidence": [],
+      "scanMs": 94.7
+    },
+    {
+      "fixture": "03-http-form",
+      "rules": "high",
+      "hybrid": "high",
+      "coverage": "Coverage: supported snapshot checked",
+      "evidence": [
+        "A3-R01"
+      ],
+      "scanMs": 105.6
+    },
+    {
+      "fixture": "04-legitimate-provider",
+      "rules": "caution",
+      "hybrid": "caution",
+      "coverage": "Coverage: supported snapshot checked",
+      "evidence": [
+        "A3-R02"
+      ],
+      "scanMs": 99.7
+    },
+    {
+      "fixture": "05-url-label-mismatch",
+      "rules": "caution",
+      "hybrid": "caution",
+      "coverage": "Coverage: supported snapshot checked",
+      "evidence": [
+        "A3-R03"
+      ],
+      "scanMs": 112.6
+    },
+    {
+      "fixture": "06-http-page",
+      "rules": "high",
+      "hybrid": "high",
+      "coverage": "Coverage: supported snapshot checked",
+      "evidence": [
+        "A3-R04",
+        "page_is_http",
+        "cross_host_link_count",
+        "unsupported_password_destination_count"
+      ],
+      "scanMs": 102.5
+    },
+    {
+      "fixture": "07-hidden-form",
+      "rules": "low",
+      "hybrid": "low",
+      "coverage": "Coverage: supported snapshot checked",
+      "evidence": [
+        "A3-O01"
+      ],
+      "scanMs": 94.6
+    },
+    {
+      "fixture": "08-scripted-submit",
+      "rules": "indeterminate",
+      "hybrid": "indeterminate",
+      "coverage": "Coverage: partially checked",
+      "evidence": [],
+      "scanMs": 95
+    },
+    {
+      "fixture": "09-unscanned-frame",
+      "rules": "low",
+      "hybrid": "low",
+      "coverage": "Coverage: supported snapshot checked",
+      "evidence": [],
+      "scanMs": 98.1
+    },
+    {
+      "fixture": "10-unsupported-action",
+      "rules": "indeterminate",
+      "hybrid": "indeterminate",
+      "coverage": "Coverage: partially checked",
+      "evidence": [],
+      "scanMs": 100.5
+    },
+    {
+      "fixture": "11-cap",
+      "rules": "high",
+      "hybrid": "high",
+      "coverage": "Coverage: supported snapshot checked",
+      "evidence": [
+        "A3-R01"
+      ],
+      "scanMs": 92.9
+    },
+    {
+      "fixture": "12-plain-link-label",
+      "rules": "low",
+      "hybrid": "low",
+      "coverage": "Coverage: supported snapshot checked",
+      "evidence": [],
+      "scanMs": 104.2
+    },
+    {
+      "fixture": "13-cross-origin-frame",
+      "rules": "indeterminate",
+      "hybrid": "indeterminate",
+      "coverage": "Coverage: partially checked",
+      "evidence": [],
+      "scanMs": 82
+    },
+    {
+      "fixture": "14-same-origin-frame-risk",
+      "rules": "high",
+      "hybrid": "high",
+      "coverage": "Coverage: supported snapshot checked",
+      "evidence": [
+        "A3-R01"
+      ],
+      "scanMs": 105.9
+    },
+    {
+      "fixture": "15-sandboxed-frame",
+      "rules": "indeterminate",
+      "hybrid": "indeterminate",
+      "coverage": "Coverage: partially checked",
+      "evidence": [],
+      "scanMs": 117.5
+    }
+  ],
+  "status": "PASS"
+}

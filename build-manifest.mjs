@@ -7,7 +7,7 @@ const files = [];
 const includedRoots = ['extension', 'fixtures', 'demo', 'scripts', '.vscode/tasks.json',
   '.gitignore', '.npmrc', '.nvmrc', 'README.md', 'package.json', 'package-lock.json',
   'run-tests.mjs', 'serve-demo.mjs', 'run-browser-verification.cjs',
-  'run-extension-smoke.cjs', 'run-popup-verification.cjs', 'run-coverage-verification.cjs',
+  'run-extension-smoke.cjs', 'run-popup-verification.cjs', 'run-coverage-verification.cjs', 'run-thin-slice.cjs', 'tests/hybrid.test.mjs',
   'start-interactive.cjs', 'build-manifest.mjs',
   'ml/README.md', 'ml/.gitignore', 'ml/feature-schema.json', 'ml/prepare_dataset.py',
   'ml/test-features.mjs', 'ml/test_prepare_dataset.py'];

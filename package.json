@@ -14,7 +14,9 @@
     "test:ml": "node ml/test-features.mjs",
     "test:ml-python": "python -m unittest discover -s ml -p test_prepare_dataset.py",
     "ml:fixtures": "node scripts/prepare-ml-fixtures.mjs",
-    "check": "npm run test && npm run test:browser && npm run test:extension && npm run test:popup && npm run test:coverage && npm run test:ml",
+    "test:hybrid": "node --test tests/hybrid.test.mjs",
+    "test:slice": "node run-thin-slice.cjs",
+    "check": "npm run test && npm run test:browser && npm run test:extension && npm run test:popup && npm run test:coverage && npm run test:ml && npm run test:hybrid && npm run test:slice",
     "interactive": "node start-interactive.cjs",
     "manifest": "node build-manifest.mjs"
   },

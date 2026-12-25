@@ -15,3 +15,14 @@ Key prompts (short):
 - "Check the numbers in the report against our assignments and repository."
 
 All project facts come from our own work. Every claim in the report was checked by the authors.
+
+# AI use log (Assignment 2)
+
+Tool: Claude (Anthropic).
+
+| Date | Member | What we asked AI to do | What we did ourselves |
+|---|---|---|---|
+| 2026-12-24 | N. Koblandy | [INSERT exact prompts] Draft the SRS, backlog, risks, architecture, plan and PoC code | [INSERT] |
+| 2026-12-25 | I. Noyan | Check the teammate's Assignment 2 files and complete what is missing. Claude ran the baseline checks and the PoC in a cloud container, wrote the thin slice and its tests, revised ADR-02 and the plan, and screened datasets | [INSERT: what was reviewed, re-run and changed] |
+
+Key prompt (25 Dec, translated from Russian): "Here is Assignment 2, everything my teammate did; check it all and complete what is missing in the files."

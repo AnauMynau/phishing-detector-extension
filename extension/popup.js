@@ -1,7 +1,9 @@
 import {collectDocument} from './core/collector.js';
 import {analyze, present} from './core/analyzer.js';
 import {renderResult, describeCoverage} from './core/render.js';
-import {DISPLAY_CONDITION} from './study-config.js';
+import {loadModel} from './core/model-guard.js';
+import {applyModel} from './core/policy.js';
+import {DISPLAY_CONDITION, MODEL_MODE} from './study-config.js';
 const button = document.querySelector('#scan');
 const status = document.querySelector('#status');
 const statusDetail = document.querySelector('#status-detail');
@@ -142,8 +144,10 @@ button.addEventListener('click', async () => {
       return;
     }
 
+    const final = MODEL_MODE === 'on' ? applyModel(snapshot, result, await loadModel()) : result;
+    if (!current()) return;
     const completedAt = new Date();
-    renderResult(target, present(result, DISPLAY_CONDITION));
+    renderResult(target, present(final, DISPLAY_CONDITION));
     target.hidden = false;
     domain.textContent = snapshot.page.hostname;
     completedTime.dateTime = completedAt.toISOString();

@@ -47,6 +47,12 @@ export function renderResult(container, view) {
   };
   add('p', coverageLabel[view.coverage.status] || 'Coverage: unavailable', 'coverage');
   add('p', describeCoverage(view.coverage), 'coverage-reasons');
+  const mlText = {
+    used: 'Model: local estimate included',
+    placeholder: 'Model: placeholder trained on synthetic data, no detection meaning',
+    unavailable: 'Model: unavailable, rules only'
+  }[view.mlStatus];
+  if (mlText) add('p', mlText, 'coverage-reasons ml-status');
   const scopeFields = [
     ['checkedDocuments', 'Documents inspected'],
     ['checkedFrames', 'Frames inspected'],
@@ -86,7 +92,7 @@ export function renderResult(container, view) {
       const caveat = document.createElement('p'); caveat.textContent = item.caveat; caveat.className = 'caveat';
       const trace = document.createElement('details'); trace.className = 'trace';
       const summary = document.createElement('summary'); summary.textContent = 'Evidence reference';
-      const ids = document.createElement('small'); ids.textContent = `${item.ruleId} · ${item.observationId} · ${item.id}`;
+      const ids = document.createElement('small'); ids.textContent = `${item.ruleId || item.featureId} · ${item.observationId} · ${item.id}`;
       trace.append(summary, ids);
       li.append(reason, caveat, trace);
       list.append(li);
