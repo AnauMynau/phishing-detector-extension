@@ -31,7 +31,7 @@ test('AT-13 hybrid category is never below the rules-only category (1,000 random
     const snapshot = randomSnapshot();
     const rules = analyze(snapshot);
     const hybrid = applyModel(snapshot, rules, model);
-    assert.equal(hybrid.mlStatus, 'placeholder');
+    assert.equal(hybrid.mlStatus, model.placeholder ? 'placeholder' : 'used');
     assert.ok(rank(hybrid.category) >= rank(rules.category));
     assert.deepEqual(hybrid.evidence.slice(0, rules.evidence.length), rules.evidence);
     assert.deepEqual(hybrid.coverage, rules.coverage);
@@ -73,7 +73,10 @@ test('AT-21 wrong schema, wrong hash or a missing file gives rules only and no e
 });
 test('Unavailable pages are not scored', () => assert.equal(applyModel(null, analyze(null), model).category, 'unavailable'));
 test('Packaged evaluator matches scikit-learn; contributions add up to the prediction', () => {
-  const {x, p} = JSON.parse(readFileSync(new URL('../poc/vectors.json', import.meta.url)));
+  // The placeholder model was exported by the PoC; a trained model ships its own parity vectors.
+  const vectors = model.placeholder ? '../poc/vectors.json' : '../ml/phreshphish/parity-vectors.json';
+  const {x, p} = JSON.parse(readFileSync(new URL(vectors, import.meta.url)));
+  assert.ok(x.length >= 1000);
   const root = model.trees.reduce((sum, t) => sum + t.p[0], 0) / model.trees.length;
   x.forEach((v, i) => {
     const q = predict(model, v);

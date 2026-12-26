@@ -1,0 +1,31 @@
+{
+  "dataset": "phreshphish/phreshphish",
+  "revision": "eca603e0ecd4f698f8d4d226c088659e72681239",
+  "license": "CC BY 4.0 (anti-phishing research only)",
+  "seed": 2026,
+  "perHost": 3,
+  "splits": {
+    "train": {
+      "rows": 10000,
+      "phishing": 5000,
+      "legitimate": 5000,
+      "shards": [
+        "data/train-034.parquet",
+        "data/train-001.parquet",
+        "data/train-008.parquet",
+        "data/train-033.parquet"
+      ]
+    },
+    "test": {
+      "rows": 3000,
+      "phishing": 1500,
+      "legitimate": 1500,
+      "shards": [
+        "data/test-013.parquet",
+        "data/test-007.parquet",
+        "data/test-008.parquet",
+        "data/test-003.parquet"
+      ]
+    }
+  }
+}
