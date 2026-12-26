@@ -32,7 +32,7 @@ async function variant(dir, name, {condition, mode, breakHash}) {
   const context = await playwright.chromium.launchPersistentContext(profile, {headless: true, executablePath,
     viewport: {width: 430, height: 1000}, ignoreDefaultArgs: ['--disable-extensions'],
     args: ['--enable-unsafe-extension-debugging', '--no-first-run', '--no-default-browser-check', '--disable-background-networking']});
-  const report = {generatedAt: new Date().toISOString(), scope: 'Synthetic placeholder model: categories raised by it have no detection meaning.',
+  const report = {generatedAt: new Date().toISOString(), scope: 'Packaged model (placeholder or trained); checks the ADR-03 policy, not detection quality.',
     environment: {node: process.version, playwright: playwrightPackage.version, browser: context.browser().version(), platform: process.platform},
     extensionRequests: [], rows: []};
   try {
@@ -95,7 +95,7 @@ async function variant(dir, name, {condition, mode, breakHash}) {
       assert.ok(rank[E.category] >= rank[rules.category], entry.id);
       assert.deepEqual(E.ids.slice(0, rules.ids.length), rules.ids, entry.id);
       assert.equal(E.coverage, rules.coverage, entry.id);
-      assert.match(E.ml, /placeholder/);
+      assert.match(E.ml, /placeholder|local estimate included/);
       for (const key of ['category', 'status', 'coverage', 'action', 'ml']) assert.equal(L[key], E[key], entry.id);
       assert.deepEqual(L.ids, []);
       assert.equal(bad.category, rules.category);

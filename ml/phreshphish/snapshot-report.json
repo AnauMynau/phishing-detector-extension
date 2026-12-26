@@ -1,0 +1,31 @@
+{
+  "collectorSha256": "68ed8aa9ff62dafae5e3aeaa75d59a59f0cc8dd077d57ae28ff093f6c46b4137",
+  "javaScript": "disabled",
+  "browserRestarts": 8,
+  "network": "all requests blocked except the saved HTML",
+  "train": {
+    "outcomes": {
+      "phishing:ok": 4772,
+      "phishing:near_empty": 193,
+      "phishing:error": 35,
+      "legitimate:ok": 4953,
+      "legitimate:near_empty": 24,
+      "legitimate:timeout": 1,
+      "legitimate:browser_crash": 16,
+      "legitimate:error": 6
+    },
+    "rows": 9725
+  },
+  "test": {
+    "outcomes": {
+      "phishing:ok": 1389,
+      "phishing:near_empty": 107,
+      "phishing:error": 4,
+      "legitimate:ok": 1490,
+      "legitimate:near_empty": 8,
+      "legitimate:error": 2
+    },
+    "rows": 2366,
+    "droppedForGroupOverlap": 513
+  }
+}

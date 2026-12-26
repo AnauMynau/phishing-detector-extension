@@ -1,0 +1,338 @@
+{
+  "kind": "rf_evaluation_report",
+  "dataset": "PhreshPhish (CC BY 4.0), official train/test split, sampled",
+  "generatedAt": "2026-12-26T07:17:01.170217+00:00",
+  "featureSchemaVersion": "1.0.0",
+  "trainSha256": "a929706e4b0b1a7311d8ea8c5220dd60a809a90950aa1af04b040ee4ce4fd26d",
+  "testSha256": "18529d04f9a8367e6ecd614844373245f913ca1e1a353d9ad3f2fffc214c6073",
+  "trainRows": 9725,
+  "trainPhishing": 4772,
+  "trainGroups": 7541,
+  "testRows": 2366,
+  "testPhishing": 1296,
+  "testGroups": 2034,
+  "search": [
+    {
+      "params": {
+        "n_estimators": 100,
+        "max_leaf_nodes": 64,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt"
+      },
+      "oofRocAuc": 0.9615249015515333,
+      "estimatedBytes": 762000
+    },
+    {
+      "params": {
+        "n_estimators": 100,
+        "max_leaf_nodes": 64,
+        "min_samples_leaf": 5,
+        "max_features": "sqrt"
+      },
+      "oofRocAuc": 0.9616512146278963,
+      "estimatedBytes": 762000
+    },
+    {
+      "params": {
+        "n_estimators": 100,
+        "max_leaf_nodes": 128,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt"
+      },
+      "oofRocAuc": 0.9648411751097364,
+      "estimatedBytes": 1530000
+    },
+    {
+      "params": {
+        "n_estimators": 100,
+        "max_leaf_nodes": 128,
+        "min_samples_leaf": 5,
+        "max_features": "sqrt"
+      },
+      "oofRocAuc": 0.9654351490769307,
+      "estimatedBytes": 1530000
+    },
+    {
+      "params": {
+        "n_estimators": 100,
+        "max_leaf_nodes": 256,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt"
+      },
+      "oofRocAuc": 0.9677421026720747,
+      "estimatedBytes": 3066000
+    },
+    {
+      "params": {
+        "n_estimators": 100,
+        "max_leaf_nodes": 256,
+        "min_samples_leaf": 5,
+        "max_features": "sqrt"
+      },
+      "oofRocAuc": 0.9671032178589386,
+      "estimatedBytes": 3066000
+    },
+    {
+      "params": {
+        "n_estimators": 150,
+        "max_leaf_nodes": 64,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt"
+      },
+      "oofRocAuc": 0.9613500602224192,
+      "estimatedBytes": 1143000
+    },
+    {
+      "params": {
+        "n_estimators": 150,
+        "max_leaf_nodes": 64,
+        "min_samples_leaf": 5,
+        "max_features": "sqrt"
+      },
+      "oofRocAuc": 0.9616760710781938,
+      "estimatedBytes": 1143000
+    },
+    {
+      "params": {
+        "n_estimators": 150,
+        "max_leaf_nodes": 128,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt"
+      },
+      "oofRocAuc": 0.9648074549550351,
+      "estimatedBytes": 2295000
+    },
+    {
+      "params": {
+        "n_estimators": 150,
+        "max_leaf_nodes": 128,
+        "min_samples_leaf": 5,
+        "max_features": "sqrt"
+      },
+      "oofRocAuc": 0.9653967114852793,
+      "estimatedBytes": 2295000
+    },
+    {
+      "params": {
+        "n_estimators": 150,
+        "max_leaf_nodes": 256,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt"
+      },
+      "oofRocAuc": 0.9679577931973797,
+      "estimatedBytes": 4599000
+    },
+    {
+      "params": {
+        "n_estimators": 150,
+        "max_leaf_nodes": 256,
+        "min_samples_leaf": 5,
+        "max_features": "sqrt"
+      },
+      "oofRocAuc": 0.9672215557167806,
+      "estimatedBytes": 4599000
+    }
+  ],
+  "selected": {
+    "n_estimators": 100,
+    "max_leaf_nodes": 128,
+    "min_samples_leaf": 5,
+    "max_features": "sqrt"
+  },
+  "threshold": {
+    "value": 0.7950188125091294,
+    "maxOutOfFoldFpr": 0.02,
+    "outOfFold": {
+      "accuracy": 0.8496658097686375,
+      "balancedAccuracy": 0.847193818879868,
+      "precision": 0.9717787913340935,
+      "recall": 0.7143755238893545,
+      "f1": 0.8234299516908212,
+      "falsePositiveRate": 0.019987886129618413,
+      "rocAuc": 0.9654351490769307,
+      "confusion": {
+        "tp": 3409,
+        "tn": 4854,
+        "fp": 99,
+        "fn": 1363
+      }
+    }
+  },
+  "test": {
+    "accuracy": 0.6982248520710059,
+    "balancedAccuracy": 0.7217664705203646,
+    "precision": 0.9476923076923077,
+    "recall": 0.47530864197530864,
+    "f1": 0.6330935251798562,
+    "falsePositiveRate": 0.03177570093457944,
+    "rocAuc": 0.9262471876081689,
+    "confusion": {
+      "tp": 616,
+      "tn": 1036,
+      "fp": 34,
+      "fn": 680
+    }
+  },
+  "test95ci": {
+    "accuracy": [
+      0.6739579034255055,
+      0.7224137931034482
+    ],
+    "balancedAccuracy": [
+      0.7052423045744186,
+      0.7384505611750815
+    ],
+    "precision": [
+      0.9296875,
+      0.9639107761566927
+    ],
+    "recall": [
+      0.44419945371754976,
+      0.5073245952197378
+    ],
+    "f1": [
+      0.6041447894099524,
+      0.661274014155713
+    ],
+    "falsePositiveRate": [
+      0.021780303030303032,
+      0.04265402843601896
+    ],
+    "rocAuc": [
+      0.9149279316416874,
+      0.9370981343514224
+    ]
+  },
+  "importance": [
+    {
+      "feature": "page_is_http",
+      "permutationMean": 0.048621783777547,
+      "permutationStd": 0.002988304190349412,
+      "mdi": 0.03130026103668384
+    },
+    {
+      "feature": "link_count",
+      "permutationMean": 0.033693103149878834,
+      "permutationStd": 0.005529237511016603,
+      "mdi": 0.17986983584396124
+    },
+    {
+      "feature": "cross_host_link_count",
+      "permutationMean": 0.023968356986269722,
+      "permutationStd": 0.004649744609784268,
+      "mdi": 0.24258594549371268
+    },
+    {
+      "feature": "hostname_hyphen_count",
+      "permutationMean": 0.021270407868928087,
+      "permutationStd": 0.0038620938542886702,
+      "mdi": 0.04774591468713286
+    },
+    {
+      "feature": "hostname_length",
+      "permutationMean": 0.017129629629629595,
+      "permutationStd": 0.002271912726701131,
+      "mdi": 0.06621523094057158
+    },
+    {
+      "feature": "coverage_is_partial",
+      "permutationMean": 0.013434218876197047,
+      "permutationStd": 0.0035555185770864504,
+      "mdi": 0.12931981270177054
+    },
+    {
+      "feature": "hostname_digit_count",
+      "permutationMean": 0.005472770278066219,
+      "permutationStd": 0.0015369970269142276,
+      "mdi": 0.030304810615488474
+    },
+    {
+      "feature": "password_present",
+      "permutationMean": 0.0050282681435329215,
+      "permutationStd": 0.0007246207868032394,
+      "mdi": 0.00923171153596873
+    },
+    {
+      "feature": "password_form_count",
+      "permutationMean": 0.004745730933425618,
+      "permutationStd": 0.0007837754456321023,
+      "mdi": 0.0060213039028323674
+    },
+    {
+      "feature": "skipped_frame_count",
+      "permutationMean": 0.003466525325948977,
+      "permutationStd": 0.0038071536552975096,
+      "mdi": 0.07678686469187115
+    },
+    {
+      "feature": "hostname_label_count",
+      "permutationMean": 0.0025822083766008476,
+      "permutationStd": 0.002183184707376538,
+      "mdi": 0.020523954849371088
+    },
+    {
+      "feature": "visited_element_count",
+      "permutationMean": 0.0016865697473173792,
+      "permutationStd": 0.001620482492454909,
+      "mdi": 0.13339112581974885
+    },
+    {
+      "feature": "hostname_has_punycode",
+      "permutationMean": 0.0,
+      "permutationStd": 0.0,
+      "mdi": 0.0
+    },
+    {
+      "feature": "hostname_is_ip",
+      "permutationMean": 0.0,
+      "permutationStd": 0.0,
+      "mdi": 3.924872322511942e-05
+    },
+    {
+      "feature": "unsupported_password_destination_count",
+      "permutationMean": 0.0,
+      "permutationStd": 0.0,
+      "mdi": 0.0004140525355944179
+    },
+    {
+      "feature": "checked_frame_count",
+      "permutationMean": 0.0,
+      "permutationStd": 0.0,
+      "mdi": 0.0
+    },
+    {
+      "feature": "http_password_destination_count",
+      "permutationMean": -3.8580246913588744e-05,
+      "permutationStd": 0.00011574074074076624,
+      "mdi": 0.001702250168837121
+    },
+    {
+      "feature": "visible_url_mismatch_count",
+      "permutationMean": -0.00036784642898349815,
+      "permutationStd": 0.00043004148066590946,
+      "mdi": 0.0036896818649887237
+    },
+    {
+      "feature": "cross_host_password_destination_count",
+      "permutationMean": -0.00042056074766355644,
+      "permutationStd": 0.00014018691588785215,
+      "mdi": 0.0012203008504388694
+    },
+    {
+      "feature": "hidden_password_form_count",
+      "permutationMean": -0.00046728971962617383,
+      "permutationStd": 0.0,
+      "mdi": 0.0010832242576393812
+    },
+    {
+      "feature": "form_count",
+      "permutationMean": -0.0010666176300911823,
+      "permutationStd": 0.0010483606023014532,
+      "mdi": 0.01855446948016306
+    }
+  ],
+  "modelBytes": 769393,
+  "trees": 100,
+  "nodes": 25500,
+  "note": "Attributions shown in the extension are Saabas path contributions, not SHAP values."
+}
